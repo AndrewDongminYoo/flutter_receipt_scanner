@@ -24,7 +24,7 @@ Future<Map<String, Object?>> generateLongReceiptFixtures({
 
   _requireChecksum(fontBytes, font['sha256']! as String, fontFile.path);
   _requireChecksum(await licenseFile.readAsBytes(), font['licenseSha256']! as String, licenseFile.path);
-  await (FontLoader(font['localFamily']! as String)..addFont(Future.value(ByteData.sublistView(fontBytes)))).load();
+  await (FontLoader(font['localFamily']! as String)..addFont(Future.syncValue(ByteData.sublistView(fontBytes)))).load();
 
   await outputDirectory.create(recursive: true);
   final width = geometry['width']! as int;
