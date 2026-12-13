@@ -10,7 +10,7 @@ A **federated Flutter plugin** for on-device receipt image acquisition — crop,
 The plugin returns **image primitives only**.
 Receipt domain parsing (store/amount/date), upload, cloud OCR, and duplicate detection belong to the consuming app, not here.
 
-The repo is both a **Dart pub workspace** (`workspace:` in the root `pubspec.yaml`, requires Dart SDK ^3.12) and a **Melos workspace**. Pub resolves a single shared lockfile; Melos runs the scripts below.
+The repo is both a **Dart pub workspace** (`workspace:` in the root `pubspec.yaml`, whose `environment.sdk` sets the required Dart SDK) and a **Melos workspace**. Pub resolves a single shared lockfile; Melos runs the scripts below.
 
 ## Commands
 
