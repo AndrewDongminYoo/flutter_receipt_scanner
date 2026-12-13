@@ -2,14 +2,15 @@
 
 ## Decision and scope
 
-This is an explicit pilot for RN issue #68, not production adoption.
-The operator confirmed the current delivery scope as implementation and virtual-device verification because physical hardware is unavailable; the original physical acceptance gates remain incomplete and RN issue #68 remains open.
-The accepted [RN contract](https://github.com/AndrewDongminYoo/react-native-receipt-scanner/blob/main/docs/specs/ocr-overlap-pilot.md) retains all numerical budgets; issue #70 owns adoption.
-The operator scoped this delivery to implementation and virtual-device verification on 2026-11-10 because no Android physical device is available.
-RN issue #68 remains open for the measurement gates below.
+This is an explicit pilot for [RN issue #68](https://github.com/AndrewDongminYoo/react-native-receipt-scanner/issues/68), not production adoption.
+The initial delivery on 2026-11-10 was scoped to implementation and virtual-device verification because no physical Android device was available; physical acceptance gates remained incomplete.
+The accepted [RN contract](https://github.com/AndrewDongminYoo/react-native-receipt-scanner/blob/main/docs/specs/ocr-overlap-pilot.md) retains all numerical budgets; [RN issue #70](https://github.com/AndrewDongminYoo/react-native-receipt-scanner/issues/70) owned production adoption.
+On 2026-12-13, RN issue #70 finalized a **no-go** disposition (retaining production JS/Dart matchers and shared `ocr-contracts/v1` fixtures) after [RN issue #69](https://github.com/AndrewDongminYoo/react-native-receipt-scanner/issues/69) failed its iPhone 16 Pro Release latency budget and closed without further physical-device campaigns.
+Accordingly, RN issue #68 is closed without executing the remaining physical-device, retained-memory, paired-size, or paired-build-time campaigns; all unmeasured gates below remain explicitly **incomplete**.
 
 Flutter baseline: `66ac09dca3f20163fc4e55fd7982f3b23d38d853`.
-Candidate: the implementation diff accompanying this report; a final candidate SHA must be recorded before physical measurements.
+Pilot delivery candidate (PR #42): `8c1e3bba7ce983c9c733f12818d173dd1b084677` (core implementation `cb999bcbafd9af96324fe2a21853dfa5317f512c`; Simulator native-launch CI runner `8c1e3bba7ce983c9c733f12818d173dd1b084677`).
+Closure re-verification head on `main`: `d687a08c42668cfad9aa9a2f6dafa7bca20d8ff7`.
 Core source: ABI 1, RN `fb37f24a86014829a31897ca891d45a78208aa6c`, complete `cpp/receipt_core` snapshot under `receipt_scanner_core/third_party/receipt_core` with MIT license and SHA-256 manifest.
 
 Ordinary scanner calls still use the Dart matcher.
@@ -132,3 +133,22 @@ It fails on missing completion, a different process, a stale event, a different 
 Five reader tests include negative controls for those false-pass paths.
 A fresh local Simulator completed the native parity run with the pinned 29/48 marker; raw console-only capture was rejected because Flutter writes that marker to unified logging.
 The existing 15-minute CI job limit and all pilot acceptance budgets remain unchanged.
+
+## Closure disposition (2026-12-13)
+
+Following the no-go adoption decision in [RN issue #70](https://github.com/AndrewDongminYoo/react-native-receipt-scanner/issues/70), [RN issue #68](https://github.com/AndrewDongminYoo/react-native-receipt-scanner/issues/68) is closed without running additional physical-device, retained-memory, paired-size, or paired-build-time campaigns.
+Production `scan()` continues using the Dart matcher and the shared `ocr-contracts/v1` fixtures.
+The internal `receipt_scanner_core` package and explicit pilot harness remain preserved as-is unless removed by a separate follow-up decision.
+
+Host re-verification on `main` (`d687a08c42668cfad9aa9a2f6dafa7bca20d8ff7`) using macOS arm64, Flutter 3.50.3, and Dart 3.14.3 on 2026-12-13:
+
+| Gate                          | Invocation                                                                    | Result                                                                |
+| ----------------------------- | ----------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Vendored core manifest        | `python3 receipt_scanner_core/third_party/receipt_core/vendor.py --check`     | Passed; ABI v1 verified at `fb37f24a86014829a31897ca891d45a78208aa6c` |
+| Core analysis and tests       | Core: `dart analyze . && dart test --reporter expanded`                       | Passed; 0 issues, 6/6 tests passed                                    |
+| App contract and pilot parity | App: `flutter test test/ocr_contracts_test.dart test/overlap_pilot_test.dart` | Passed; 83/83 tests passed                                            |
+| Offline unpacked consumer     | `python3 receipt_scanner_core/tool/verify_packed.py`                          | Passed; `PACKED_CONSUMER_PASS overlap=2`, source archive 14,430 bytes |
+| Pub dry-run inventory         | Core: `dart pub publish --dry-run`                                            | Passed; 15 KB compressed, 0 warnings                                  |
+| Simulator log-reader controls | `python3 -B -m unittest discover -s tool -p test_run_overlap_simulator.py -v` | Passed; 5/5 tests passed                                              |
+
+All unmeasured gates listed under [Incomplete acceptance gates](#incomplete-acceptance-gates) remain explicitly incomplete and are not claimed as passed.

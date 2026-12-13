@@ -24,6 +24,6 @@ Pigeon and the federated native plugins retain their existing contracts.
 Run `melos run analyze`, the workspace tests, package-level analysis and coverage gates, scoped Dart formatting and Trunk formatting/checks.
 Native assets must compile from a packed package without fetching core source.
 Use the accepted five paired release-run protocol for physical-device timing, retained-memory profiling, package growth and clean/no-op build costs.
-The operator scoped this delivery to implementation and virtual-device verification because an Android physical device is unavailable.
-Missing physical-device or profiler evidence remains incomplete, RN issue #68 stays open, and this delivery does not claim numerical acceptance.
-Preserve all thresholds and leave production adoption to RN issue #70.
+The initial delivery on 2026-11-10 was scoped to implementation and virtual-device verification because an Android physical device was unavailable.
+Following the 2026-12-13 no-go decision in [RN issue #70](https://github.com/AndrewDongminYoo/react-native-receipt-scanner/issues/70), [RN issue #68](https://github.com/AndrewDongminYoo/react-native-receipt-scanner/issues/68) is closed without running the remaining physical-device, retained-memory, paired-size, or paired-build-time campaigns; those unmeasured gates remain explicitly incomplete and no numerical acceptance or production adoption is claimed.
+Production `scan()` retains the Dart matcher and shared `ocr-contracts/v1` fixtures, while all contract thresholds remain unchanged.
