@@ -201,7 +201,7 @@ object ImageProcessor {
                 dateTimeDigitized = dateTimeDigitized,
                 iso =
                     exif
-                        ?.getAttributeInt(ExifInterface.TAG_ISO_SPEED_RATINGS, 0)
+                        ?.getAttributeInt(ExifInterface.TAG_PHOTOGRAPHIC_SENSITIVITY, 0)
                         ?.takeIf { it > 0 }
                         ?.toDouble(),
                 fNumber = exif?.getAttributeDouble(ExifInterface.TAG_F_NUMBER, 0.0)?.takeIf { it > 0 },
