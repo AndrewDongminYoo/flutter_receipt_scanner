@@ -5,15 +5,8 @@ import 'package:flutter_receipt_scanner_platform_interface/flutter_receipt_scann
 final _whitespace = RegExp(r'\s+');
 const _minWindowCharacters = 12;
 
-/// Internal pilot injection point; scanner callers retain the Dart matcher.
-typedef OverlapMatcher = int Function(List<String> left, List<String> right);
-
 /// Merges ordered page OCR while preserving text at unproven boundaries.
-MergedOcrResult mergeReceiptOcrPages(
-  List<ReceiptImage> pages, {
-  Set<int> rejectedPageIndexes = const {},
-  OverlapMatcher? overlapMatcher,
-}) {
+MergedOcrResult mergeReceiptOcrPages(List<ReceiptImage> pages, {Set<int> rejectedPageIndexes = const {}}) {
   _validateRejectedIndexes(rejectedPageIndexes, pages.length);
 
   final linesByPage = pages.map((page) => _nonEmptyLines(page.ocrText)).toList(growable: false);
@@ -37,13 +30,7 @@ MergedOcrResult mergeReceiptOcrPages(
       continue;
     }
 
-    final overlap = (overlapMatcher ?? _findOverlap)(
-      comparisonLinesByPage[pageIndex - 1],
-      comparisonLinesByPage[pageIndex],
-    );
-    if (overlap < 0 || overlap > math.min(previousLines.length, currentLines.length)) {
-      throw StateError('Invalid overlap count: $overlap');
-    }
+    final overlap = _findOverlap(comparisonLinesByPage[pageIndex - 1], comparisonLinesByPage[pageIndex]);
     if (overlap == 0) {
       unmatchedBoundaries.add(pageIndex - 1);
       mergedLines.addAll(currentLines);
