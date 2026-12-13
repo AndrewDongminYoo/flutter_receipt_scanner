@@ -217,9 +217,7 @@ object OcrModelProvider {
                             latch.countDown()
                         }
 
-                        else -> {
-                            Unit
-                        }
+                        else -> {}
                     }
                 }
             val request =
