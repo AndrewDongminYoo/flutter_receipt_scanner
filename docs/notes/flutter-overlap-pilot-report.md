@@ -152,3 +152,10 @@ Host re-verification on `main` (`d687a08c42668cfad9aa9a2f6dafa7bca20d8ff7`) usin
 | Simulator log-reader controls | `python3 -B -m unittest discover -s tool -p test_run_overlap_simulator.py -v` | Passed; 5/5 tests passed                                              |
 
 All unmeasured gates listed under [Incomplete acceptance gates](#incomplete-acceptance-gates) remain explicitly incomplete and are not claimed as passed.
+
+## Correction (2026-12-13): pilot removed
+
+A follow-up decision removed the `receipt_scanner_core` package and the explicit pilot harness from the workspace.
+The removal deletes the package, its CI workflow, the headless example consumer and its frozen workloads, the Simulator log reader and its tests, and the internal `overlapMatcher` seam in the page merger.
+Production `scan()` keeps the Dart matcher, with no change to its matching behavior or thresholds, and `ocr_contracts_test.dart` still runs every shared `ocr-contracts/v1` fixture against it.
+The commands and paths in the sections above refer to files that no longer exist on `main`; they remain as the historical record of the pilot.
