@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
+# Keep errexit inside $(...) on bash 4.4+; macOS /bin/bash 3.2 lacks the option, so do not fail there.
+shopt -s inherit_errexit 2>/dev/null || true
 
 # setup.sh delegates the environment to merry-setup, so the SDK download, checksum verification,
 # host validation, tool activation and Trunk launcher are covered by that project's own suite.
