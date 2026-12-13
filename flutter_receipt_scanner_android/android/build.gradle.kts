@@ -1,11 +1,10 @@
 plugins {
+    // Applied without a version: the consuming app supplies AGP through its
+    // settings pluginManagement. Kotlin is AGP built-in Kotlin, so no Kotlin
+    // plugin is applied here. When the app opts out with
+    // android.builtInKotlin=false, it also supplies KGP and the Flutter Gradle
+    // Plugin applies it to this module.
     id("com.android.library")
-    // Applied without a version: AGP + Kotlin come from the consuming app's
-    // settings pluginManagement (the example declares AGP 9.1.1 / Kotlin 2.3.20),
-    // so nothing is pinned here. Declaring it explicitly also wires the Kotlin
-    // unit-test compilation (compileDebugUnitTestKotlin). Flutter nudges toward
-    // "built-in Kotlin" instead, but that broader migration is left for later.
-    id("org.jetbrains.kotlin.android")
 }
 
 group = "com.example.flutter_receipt_scanner_android"
