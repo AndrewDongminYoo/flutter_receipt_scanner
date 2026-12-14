@@ -17,7 +17,7 @@ allprojects {
     }
 }
 
-android {
+extensions.configure<com.android.build.api.dsl.LibraryExtension> {
     namespace = "com.example.flutter_receipt_scanner_android"
 
     compileSdk = 36
@@ -29,11 +29,11 @@ android {
 
     sourceSets {
         getByName("main") {
-            java.srcDirs("src/main/kotlin")
+            java.directories.add("src/main/kotlin")
         }
         getByName("test") {
-            java.srcDirs("src/test/kotlin")
-            resources.srcDirs("../../flutter_receipt_scanner/test/fixtures/ocr-contracts")
+            java.directories.add("src/test/kotlin")
+            resources.directories.add("../../flutter_receipt_scanner/test/fixtures/ocr-contracts")
         }
     }
 
