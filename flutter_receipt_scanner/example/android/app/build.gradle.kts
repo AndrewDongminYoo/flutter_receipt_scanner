@@ -4,7 +4,7 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-android {
+extensions.configure<com.android.build.api.dsl.ApplicationExtension> {
     namespace = "com.example.flutter_receipt_scanner_example"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
