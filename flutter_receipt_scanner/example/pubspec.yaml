@@ -34,7 +34,7 @@ dependencies:
 
   flutter_receipt_scanner:
     path: ../
-  material_ui: ^1.11.1
+  material_ui: ^1.14.0
 
 dev_dependencies:
   flutter_test:

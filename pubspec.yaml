@@ -19,7 +19,7 @@ topics:
   - document-scanner
 
 dev_dependencies:
-  melos: ^8.10.1
+  melos: ^8.11.1
   pigeon: ^30.0.4
 
 melos:
