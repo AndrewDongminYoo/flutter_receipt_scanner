@@ -20,7 +20,7 @@ topics:
 
 dev_dependencies:
   melos: ^8.11.1
-  pigeon: ^30.0.4
+  pigeon: ^31.1.0
 
 melos:
   name: flutter_receipt_scanner

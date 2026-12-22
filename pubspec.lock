@@ -356,10 +356,10 @@ packages:
     dependency: "direct dev"
     description:
       name: pigeon
-      sha256: "5c2ac8dd19571590eaf4c178bf4a093b5646dc376d2d2619943ce2aa0aa860d0"
+      sha256: "975486dc1ea5e4ccbf331c9394dbcad28c8ddad435ea8f001fae10f277606804"
       url: "https://pub.dev"
     source: hosted
-    version: "30.0.4"
+    version: "31.1.0"
   plugin_platform_interface:
     dependency: transitive
     description:
