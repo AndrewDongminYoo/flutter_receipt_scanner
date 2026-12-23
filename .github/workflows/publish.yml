@@ -28,7 +28,7 @@ jobs:
     permissions:
       id-token: write # Required for OIDC authentication with pub.dev.
       contents: read # Required for the reusable workflow to check out the repo.
-    uses: dart-lang/setup-dart/.github/workflows/publish.yml@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1.9.0
     with:
       working-directory: flutter_receipt_scanner_platform_interface
 
@@ -37,7 +37,7 @@ jobs:
     permissions:
       id-token: write
       contents: read
-    uses: dart-lang/setup-dart/.github/workflows/publish.yml@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1.9.0
     with:
       working-directory: flutter_receipt_scanner_ios
 
@@ -46,7 +46,7 @@ jobs:
     permissions:
       id-token: write
       contents: read
-    uses: dart-lang/setup-dart/.github/workflows/publish.yml@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1.9.0
     with:
       working-directory: flutter_receipt_scanner_android
 
@@ -55,6 +55,6 @@ jobs:
     permissions:
       id-token: write
       contents: read
-    uses: dart-lang/setup-dart/.github/workflows/publish.yml@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1.9.0
     with:
       working-directory: flutter_receipt_scanner
